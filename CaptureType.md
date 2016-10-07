@@ -10,12 +10,12 @@ In Geantyref, we introduce a fifth subinterface, do deal with capture conversion
 
 Here we explain why this was needed.
 
-## Reason 1: Wildcard versus capture: any versus unknown
+## Reason 1: Wildcard versus capture: _any_ versus _unknown_
 
 For example: take the following class:
-```
+```java
 class Foo<T> {
-    List<? extends Number> listWildcard;``
+    List<? extends Number> listWildcard;
     List<T> listT;
 }
 ...
@@ -30,19 +30,23 @@ A capture represents an **unknown** type that matches a given bound. In our exam
 Take the type of our variable `foo`:
 `Type fooWildcard = new TypeToken<Foo<? extends Number>>(){}.getType();`
 And the type of its two fields:
-```
+```java
 Type listWildcardFieldType = GenericTypeReflector.getExactFieldType(Foo.class.getDeclaredField("listWildcard"), fooWildcard);
 Type listTFieldType = GenericTypeReflector.getExactFieldType(Foo.class.getDeclaredField("listT"), fooWildcard);
 ```
 `listWildcardFieldType` is `List<? extends Number>`. So, we can assign `new ArrayList<Long>()` to it:
-`GenericTypeReflector.isSuperType(listWildcardFieldType, new TypeToken<ArrayList<Long>>(){}.getType()) == true`
+```java
+GenericTypeReflector.isSuperType(listWildcardFieldType, new TypeToken<ArrayList<Long>>(){}.getType()) == true
+```
 `listTFieldType` is `List<capture of ? extends Number>`, so we cannot assign that:
-`GenericTypeReflector.isSuperType(listTFieldType, new TypeToken<ArrayList<Long>>(){}.getType()) == false`
+```java
+GenericTypeReflector.isSuperType(listTFieldType, new TypeToken<ArrayList<Long>>(){}.getType()) == false
+```
 
 ## Reason 2: bounds of type variables
 
 For example, take the following class:
-```
+```java
 class Bar<T extends Number> {
     T t;
 }
@@ -51,7 +55,7 @@ The field `t` for a `Bar<?>` is a `T`, so it has `Number` as its supertype. For 
 `Bar<?> bar = new Bar<Integer>(); Number n = bar.t;`
 
 Without capture conversion the type would be `?`, and that's not a subtype of `Number`.
-```
+```java
 Type barType = new TypeToken<Bar<?>>(){}.getType();
 Type captureType = GenericTypeReflector.getExactFieldType(Bar.class.getDeclaredField("t"), barType); ==> GenericTypeReflector.isSuperType(Number.class, captureType)) == true.
 ```
