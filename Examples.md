@@ -2,7 +2,8 @@
 
 ### Check if a type is a supertype of another type, including type parameters
 
-You use `TypeToken` to refer to specific types, and `GenericTypeReflector.isSuperType` to check if a type is a supertype of another. Given the following interface and classes:
+You use `TypeToken` to refer to specific types, and `GenericTypeReflector.isSuperType` to check if a type is a supertype of another.
+Given the following interface and classes:
 ```java
 interface Processor {
     void process(T t);
@@ -37,9 +38,11 @@ For example:
 * `isStringProcessor(StringProcessor.class)` returns `true`, because `StringProcessor` extends `Processor<String>`.
 * `isStringProcessor(IntegerProcessor.class)` return `false`, because `IntegerProcessor` doesn't extend `Processor<String>` but `Processor<Integer>`
 
-Get the exact return type of a method, including resolved generic type variables.
+### Get the exact return type of a method, including resolved generic type variables
 
-Given the following classes: ``` abstract class Collector { public List list() { ... } public void add(T item) { ... } }
+Given the following classes:
+```java
+abstract class Collector { public List list() { ... } public void add(T item) { ... } }
 
 class StringCollector extends Collector<String> {
 }
