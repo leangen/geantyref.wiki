@@ -34,7 +34,7 @@ public boolean isStringProcessor(Class<? extends Processor<?>> processorClass) {
 }
 ```
 For example:
-* i`sStringProcessor(StringProcessor.class)` returns `true`, because `StringProcessor` extends `Processor<String>`.
+* `isStringProcessor(StringProcessor.class)` returns `true`, because `StringProcessor` extends `Processor<String>`.
 * `isStringProcessor(IntegerProcessor.class)` return `false`, because `IntegerProcessor` doesn't extend `Processor<String>` but `Processor<Integer>`
 
 Get the exact return type of a method, including resolved generic type variables.
