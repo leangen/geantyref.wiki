@@ -48,11 +48,16 @@ class StringCollector extends Collector<String> {
 }
 ```
 
-The return type of the Collector.list() method is List<T>. For StringCollector, this would be List<String>. But, if we simply get the return type from java, we get List<T>: Method listMethod = StringCollector.class.getMethod("list"); Type returnType = listMethod.getGenericReturnType();
-
-Then returnType is List<T>, not what we want. To get the exact return type, use GenericTypeReflector.getExactReturnType: Type exactReturnType = GenericTypeReflector.getExactReturnType(listMethod, StringLister.class);
-
-Now exactReturnType is List<String>.
+The return type of the `Collector.list()` method is `List<T>`. For `StringCollector`, this would be `List<String>`. But, if we simply get the return type from Java, we get `List<T>`:
+```java
+Method listMethod = StringCollector.class.getMethod("list");
+Type returnType = listMethod.getGenericReturnType();
+```
+Then returnType is `List<T>`, not what we want. To get the exact return type, use `GenericTypeReflector.getExactReturnType`:
+```java
+Type exactReturnType = GenericTypeReflector.getExactReturnType(listMethod, StringLister.class);
+```
+Now `exactReturnType` is `List<String>`.
 
 ### Get the exact types the parameters of a method, including resolved generic type variables
 
